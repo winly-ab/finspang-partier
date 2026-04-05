@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finspångs Partier 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --ink: #1a1208;
+    --muted: #6b6255;
+    --line: #d4cfc5;
+    --accent: #c8392b;
+    --card-bg: #ffffff;
+    --s-color: #c8000a;
+    --sd-color: #ddb800;
+    --m-color: #1b49ae;
+    --v-color: #da291c;
+    --c-color:#009a3d;
+    --l-color: #006cb5;
+    --kd-color: #234b8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.03) 8px,
+      rgba(255,255,255,0.03) 9px
+    );
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .header-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .header-sub {
+    font-size: 1rem;
+    color: rgba(245,242,235,0.6);
+    max-width: 500px;
+    font-weight: 300;
+  }
+
+  .header-meta {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .meta-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.4);
+  }
+
+  .meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--bg);
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-bar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 0.5rem;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    transition: opacity 0.15s, transform 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .pill:hover { opacity: 0.85; transform: translateY(-1px); }
+  .pill-s  { background: var(--s-color); }
+  .pill-sd { background: var(--sd-color); color: #222; }
+  .pill-m  { background: var(--m-color); }
+  .pill-v  { background: var(--v-color); }
+  .pill-c  { background: var(--c-color); }
+  .pill-l  { background: var(--l-color); }
+  .pill-kd { background: var(--kd-color); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  /* ── OVERVIEW TABLE ── */
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .overview-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem 0.6rem;
+    text-align: center;
+    border: 1px solid var(--line);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .oc-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    font-weight: 700;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  .oc-dot.sd { color: #222; }
+
+  .oc-name {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+  }
+
+  .oc-seats {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .oc-pct {
+    font-size: 0.6rem;
+    color: var(--muted);
+  }
+
+  .oc-badge {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.06);
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ── PARTY CARDS ── */
+  .party-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.2s;
+    scroll-margin-top: 70px;
+  }
+  .party-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+  .card-header {
+    display: grid;
+    grid-template-columns: 5px 1fr auto;
+    align-items: center;
+    gap: 0;
+  }
+
+  .card-stripe { height: 100%; min-height: 60px; }
+
+  .card-title-area {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .card-abbr {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-right: 0.4rem;
+  }
+
+  .card-fullname {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .card-role {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    letter-spacing: 0.05em;
+  }
+
+  .card-stats {
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    border-right: 1px solid var(--line);
+    text-align: right;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  .card-body {
+    padding: 1.25rem 1.5rem 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .card-body { grid-template-columns: 1fr; }
+    .overview-grid { grid-template-columns: repeat(4, 1fr); }
+    .card-stats { display: none; }
+  }
+
+  .topic-block { }
+
+  .topic-title {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .topic-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 10px;
+    background: currentColor;
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .topic-text {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .source-line {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .source-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .no-info-card .card-body {
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(0,0,0,0.015) 6px,
+      rgba(0,0,0,0.015) 7px
+    );
+  }
+
+  .no-info-msg {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.88rem;
+    padding: 0.5rem 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  footer a { color: var(--ink); }
+
+  /* ── STYRE BANNER ── */
+  .styre-banner {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+
+  .styre-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.5);
+    flex-shrink: 0;
+  }
+
+  .styre-parties {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  /* Animations */
+  .party-card {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s forwards;
+  }
+  .party-card:nth-child(1) { animation-delay: 0.05s; }
+  .party-card:nth-child(2) { animation-delay: 0.1s; }
+  .party-card:nth-child(3) { animation-delay: 0.15s; }
+  .party-card:nth-child(4) { animation-delay: 0.2s; }
+  .party-card:nth-child(5) { animation-delay: 0.25s; }
+  .party-card:nth-child(6) { animation-delay: 0.3s; }
+  .party-card:nth-child(7) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+  }
+
+  .overview-grid { opacity: 0; animation: fadeUp 0.4s 0.05s forwards; }
+
+  .page-tab { padding: 0.3rem 1rem; border-radius: 6px; border: none; background: transparent; font-family: 'Source Sans 3', sans-serif; font-size: 0.82rem; font-weight: 400; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+  .page-tab.active { background: var(--card-bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .page-tab:hover:not(.active) { color: var(--ink); }
+  .party-pills { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; transition: opacity 0.2s; }
+  .party-pills.hidden { opacity: 0; pointer-events: none; }
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; align-items: center; }
+  .ftag { padding: 4px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card-bg); color: var(--muted); cursor: pointer; font-size: 0.78rem; font-family: 'Source Sans 3', sans-serif; transition: all 0.15s; }
+  .ftag.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .ftag:hover:not(.active) { background: var(--bg); color: var(--ink); }
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .comp-table th { font-size: 0.65rem; font-weight: 600; color: var(--muted); text-align: center; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; letter-spacing: 0.05em; }
+  .comp-table th.topic-th { text-align: left; }
+  .comp-table td { padding: 9px 8px; border-bottom: 0.5px solid var(--line); vertical-align: top; }
+  .comp-table td.topic-cell { font-size: 0.8rem; font-weight: 600; color: var(--ink); white-space: nowrap; padding-right: 12px; }
+  .comp-table td.val-cell { text-align: center; }
+  .comp-table tr:hover td { background: rgba(0,0,0,0.02); }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .p-dot-sm { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; color: #fff; margin: 0 auto 3px; }
+  .p-dot-sm.light { color: #333; }
+  .p-name-sm { font-size: 0.6rem; color: var(--muted); line-height: 1.2; }
+  .mark-yes { color: #1a7a3c; font-size: 1rem; }
+  .mark-no  { color: var(--line); font-size: 0.9rem; }
+  .mark-part { color: #b07a00; font-size: 0.9rem; }
+  .val-detail { font-size: 0.65rem; color: var(--muted); line-height: 1.3; display: block; margin-top: 2px; }
+  .sec-row td { background: var(--bg); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 4px; border-bottom: 0.5px solid var(--line); }
+  .comp-table tr.hidden { display: none; }
+  .comp-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.72rem; color: var(--muted); flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+  .comp-legend span { display: flex; align-items: center; gap: 5px; }
+
+  @media (min-width: 700px) { .mobile-only { display: none !important; } }
+  @media (max-width: 699px) { .desktop-only { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-label">Demokrati &amp; lokalpolitik</div>
+    <h1>Finspångs<br>partier 2026</h1>
+    <p class="header-sub">En oberoende jämförelse av de sju partierna i kommunfullmäktige — vad de vill och var de skiljer sig åt.</p>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Mandat</span>
+        <span class="meta-value">45</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Partier</span>
+        <span class="meta-value">7</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Valdeltagande 2022</span>
+        <span class="meta-value">81,6%</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Nästa val</span>
+        <span class="meta-value">2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <span class="nav-label">Hoppa till</span>
+    <a class="pill pill-s"  href="#s">S</a>
+    <a class="pill pill-sd" href="#sd">SD</a>
+    <a class="pill pill-m"  href="#m">M</a>
+    <a class="pill pill-v"  href="#v">V</a>
+    <a class="pill pill-c"  href="#c">C</a>
+    <a class="pill pill-l"  href="#l">L</a>
+    <a class="pill pill-kd" href="#kd">KD</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Overview -->
+  <div class="section-label">Mandatfördelning 2022–2026</div>
+
+  <div class="overview-grid">
+    <a class="overview-card" href="#s">
+      <div class="oc-dot" style="background:var(--s-color)">S</div>
+      <div class="oc-name">Social&shy;demokraterna</div>
+      <div class="oc-seats" style="color:var(--s-color)">16</div>
+      <div class="oc-pct">34,1%</div>
+      <div class="oc-badge">Styre</div>
+    </a>
+    <a class="overview-card" href="#sd">
+      <div class="oc-dot sd" style="background:var(--sd-color)">SD</div>
+      <div class="oc-name">Sverige&shy;demokraterna</div>
+      <div class="oc-seats" style="color:var(--sd-color)">10</div>
+      <div class="oc-pct">22,0%</div>
+      <div class="oc-badge">Opp.</div>
+    </a>
+    <a class="overview-card" href="#m">
+      <div class="oc-dot" style="background:var(--m-color)">M</div>
+      <div class="oc-name">Moderaterna</div>
+      <div class="oc-seats" style="color:var(--m-color)">7</div>
+      <div class="oc-pct">15,5%</div>
+      <div class="oc-badge">Opp.</div>
+    </a>
+    <a class="overview-card" href="#v">
+      <div class="oc-dot" style="background:var(--v-color)">V</div>
+      <div class="oc-name">Vänster&shy;partiet</div>
+      <div class="oc-seats" style="color:var(--v-color)">4</div>
+      <div class="oc-pct">8,4%</div>
+      <div class="oc-badge">Opp.</div>
+    </a>
+    <a class="overview-card" href="#c">
+      <div class="oc-dot" style="background:var(--c-color)">C</div>
+      <div class="oc-name">Center&shy;partiet</div>
+      <div class="oc-seats" style="color:var(--c-color)">3</div>
+      <div class="oc-pct">6,5%</div>
+      <div class="oc-badge">Styre</div>
+    </a>
+    <a class="overview-card" href="#l">
+      <div class="oc-dot" style="background:var(--l-color)">L</div>
+      <div class="oc-name">Liberalerna</div>
+      <div class="oc-seats" style="color:var(--l-color)">3</div>
+      <div class="oc-pct">6,1%</div>
+      <div class="oc-badge">Styre</div>
+    </a>
+    <a class="overview-card" href="#kd">
+      <div class="oc-dot" style="background:var(--kd-color)">KD</div>
+      <div class="oc-name">Kristdemo&shy;kraterna</div>
+      <div class="oc-seats" style="color:var(--kd-color)">2</div>
+      <div class="oc-pct">5,4%</div>
+      <div class="oc-badge">Opp.</div>
+    </a>
+  </div>
+
+  <!-- Styre banner -->
+  <div class="styre-banner">
+    <span class="styre-label">Nuvarande styre</span>
+    <div class="styre-parties">
+      <span class="pill pill-s">S</span>
+      <span class="pill pill-c">C</span>
+      <span class="pill pill-l">L</span>
+    </div>
+    <span style="opacity:0.5">·</span>
+    <span style="opacity:0.7">Minoritetsstyre 2022–2026 &nbsp;·&nbsp; 22 av 45 mandat</span>
+  </div>
+
+  <div class="section-label">Partiernas lokala ståndpunkter</div>
+
+  <!-- S -->
+  <div class="party-card no-info-card" id="s">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--s-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--s-color)">S</span>
+        <span class="card-fullname">Socialdemokraterna</span>
+        <div class="card-role">Styre (minoritet) &nbsp;·&nbsp; Kommunstyrelsens ordförande</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">16</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">34,1%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="no-info-msg">⚠️ Lokalt politiskt innehåll saknas på partiets webbsida. Kommunicerar troligen via lokalmedia och fysiska möten. Uppdateras när information finns tillgänglig.</p>
+      <div class="source-line"><span class="source-dot"></span>Källa: Finspångs kommuns webbsida — ingen lokal partisida hittad (april 2026)</div>
+    </div>
+  </div>
+
+  <!-- SD -->
+  <div class="party-card" id="sd">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--sd-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--sd-color)">SD</span>
+        <span class="card-fullname">Sverigedemokraterna</span>
+        <div class="card-role">Opposition &nbsp;·&nbsp; Näst största parti</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">10</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">22,0%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="topic-block">
+        <div class="topic-title">Migration &amp; trygghet</div>
+        <p class="topic-text">Vill stoppa asylmigration från länder utanför närområdet. Skärpta straff mot gängkriminalitet. Fler poliser med bättre villkor.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Vatten &amp; infrastruktur</div>
+        <p class="topic-text">Motsätter sig att Finspång överlåter kontrollen av vattenförsörjningen till Norrköping — anser det är en säkerhetsrisk.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Välfärd</div>
+        <p class="topic-text">Vill prioritera svensk välfärd och finansiera satsningar via sänkt bistånd och stramare migrationspolitik.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Bränsle &amp; landsbygd</div>
+        <p class="topic-text">Vill hålla drivmedelspriserna på en rimlig nivå. Hela landet ska kunna leva. Publicerar kommunbudgetar 2023–2025 på sin hemsida.</p>
+      </div>
+      <div class="source-line"><span class="source-dot"></span>Källa: sd.se/finspang — aktiv lokal hemsida med nyheter och budgetdokument</div>
+    </div>
+  </div>
+
+  <!-- M -->
+  <div class="party-card" id="m">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--m-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--m-color)">M</span>
+        <span class="card-fullname">Moderaterna</span>
+        <div class="card-role">Opposition &nbsp;·&nbsp; Oppositionsråd</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">7</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">15,5%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="topic-block">
+        <div class="topic-title">Skola</div>
+        <p class="topic-text">Vill behålla landsbygdsskolorna. Föreslog 7 mkr mer till skolan än det styrande S/C/L. Vill införa skolsociala team med tidiga insatser.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Arbete &amp; ekonomi</div>
+        <p class="topic-text">Tydliga krav på aktivitet vid ekonomiskt bistånd. Ansvarsfull kommunekonomi som grund för långsiktig prioritering.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Näringsliv &amp; bostäder</div>
+        <p class="topic-text">Mer företagsmark, stärkt samarbete med näringslivet. Vill planera för fler bostäder så att de 1 000+ nya jobben ger inflyttning.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Trygghet &amp; äldreomsorg</div>
+        <p class="topic-text">Bättre belysning och kameraövervakning. Valfrihet i äldreomsorgen — äldre ska kunna välja kön på omsorgspersonal vid intim vård.</p>
+      </div>
+      <div class="source-line"><span class="source-dot"></span>Källa: Lokalt blad (PDF via Facebook, 2025) — ingen uppdaterad lokal webbsida</div>
+    </div>
+  </div>
+
+  <!-- V -->
+  <div class="party-card" id="v">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--v-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--v-color)">V</span>
+        <span class="card-fullname">Vänsterpartiet</span>
+        <div class="card-role">Opposition</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">4</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">8,4%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="topic-block">
+        <div class="topic-title">Förskola &amp; skola</div>
+        <p class="topic-text">Vill minska barngrupperna i förskolan och avsätta mer resurser till elevhälsa nära eleverna.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Fritid &amp; unga</div>
+        <p class="topic-text">Vill skapa meningsfull fritid för alla Finspångs barn och öppna en fritidsgård i östra delen av kommunen.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Äldreomsorg</div>
+        <p class="topic-text">Vill bygga ett särskilt boende för äldre på gamla lasarettsområdet. Lyssna på personalen i vård, skola och omsorg.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Näringsliv</div>
+        <p class="topic-text">Har ifrågasatt kommunens finansiering av Tillväxt Finspång utan uppföljning. Mot privatisering av välfärden.</p>
+      </div>
+      <div class="source-line"><span class="source-dot"></span>Källa: finspang.vansterpartiet.se + debattartiklar i NT/Folkbladet</div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="party-card" id="c">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--c-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--c-color)">C</span>
+        <span class="card-fullname">Centerpartiet</span>
+        <div class="card-role">Styre (minoritet)</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">3</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">6,5%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="topic-block">
+        <div class="topic-title">Landsbygd &amp; service</div>
+        <p class="topic-text">Vill utveckla hela kommunen med bra service även på landsbygden och i mindre orter — inte bara centralorten.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Skola</div>
+        <p class="topic-text">Pekar ut skolan som den viktigaste frågan: "Att säkerställa att vi har en skola för alla är jätteviktigt."</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Hållbarhet</div>
+        <p class="topic-text">Hållbarhet som ledord — cirkulär ekonomi, återbruk av råvaror, samklang med naturen.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Tillväxt</div>
+        <p class="topic-text">Stödjer tillväxtmålet om 30 000 invånare till 2035. Vill öka attraktiviteten och planera för fler bostäder i hela kommunen.</p>
+      </div>
+      <div class="source-line"><span class="source-dot"></span>Källa: SVT Valkompass 2022, NT-intervju, centerpartiet.se/finspang</div>
+    </div>
+  </div>
+
+  <!-- L -->
+  <div class="party-card" id="l">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--l-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--l-color)">L</span>
+        <span class="card-fullname">Liberalerna</span>
+        <div class="card-role">Styre (minoritet)</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">3</span>
+          <span class="stat-label">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">6,1%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="topic-block">
+        <div class="topic-title">Skola</div>
+        <p class="topic-text">Lugn och ro i klassrummet, fler legitimerade lärare och assistenter. Resursskola för elever med extra stort stödbehov.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Barnomsorg</div>
+        <p class="topic-text">Flexibla 15 timmar i barnomsorgen. Individens potential ska kunna växa med rätt stöd tidigt.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Äldreomsorg</div>
+        <p class="topic-text">Snabb utbyggnad av äldreomsorgen med möjlighet till parboende. Nybyggnationen av platser går för sakta.</p>
+      </div>
+      <div class="topic-block">
+        <div class="topic-title">Näringsliv &amp; kultur</div>
+        <p class="topic-text">Fler industritomter och byggklara tomter. Vill ta fram en idrottsanläggningsstrategi. Samarbetar ej med SD — principiell ståndpunkt.</p>
+      </div>
+      <div class="source-line"><span class="source-dot"></span>Källa: finspang.liberalerna.se — väluppdaterad lokal hemsida med politiksidor</div>
+    </div>
+  </div>
+
+  <!-- KD -->
+  <div class="party-card no-info-card" id="kd">
+    <div class="card-header">
+      <div class="card-stripe" style="background:var(--kd-color)"></div>
+      <div class="card-title-area">
+        <span class="card-abbr" style="color:var(--kd-color)">KD</span>
+        <span class="card-fullname">Kristdemokraterna</span>
+        <div class="card-role">Opposition</div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <span class="stat-val">2</span>
+          <span class="stat-val">Mandat</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val">5,4%</span>
+          <span class="stat-label">Röster</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="no-info-msg">⚠️ Har en sida med förtroendevalda och nämnder (2022–2026) men saknar lokalt politiskt programinnehåll i digital form. Uppdateras när information finns tillgänglig.</p>
+      <div class="source-line"><span class="source-dot"></span>Källa: wp.kristdemokraterna.se/finspang</div>
+    </div>
+  </div>
+
+</main>
+
+</div>
+
+<footer>
+  <p>Oberoende sammanställning · Uppdaterad april 2026 · Inte kopplad till något parti eller kommunen</p>
+  <p style="margin-top:0.4rem">Källor: SVT Valresultat 2022, partiernas lokala hemsidor, NT, Folkbladet, SVT Valkompass 2022</p>
+  <p style="margin-top:0.4rem">Hittar du fel eller saknar information? Kontakta oss</p>
+</footer>
+</body>
+</html>
